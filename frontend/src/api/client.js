@@ -1,3 +1,39 @@
+const TOKEN_KEY = 'admin_token'
+let memoryToken = null
+
+// The login token lives in sessionStorage, so it disappears when the tab is closed.
+export const tokenStore = {
+  get() {
+    if (memoryToken) return memoryToken
+    try {
+      return sessionStorage.getItem(TOKEN_KEY)
+    } catch {
+      return null
+    }
+  },
+  set(token) {
+    memoryToken = token
+    try {
+      sessionStorage.setItem(TOKEN_KEY, token)
+    } catch {
+      /* storage is blocked: the login lasts until the page is reloaded */
+    }
+  },
+  clear() {
+    memoryToken = null
+    try {
+      sessionStorage.removeItem(TOKEN_KEY)
+    } catch {
+      /* nothing to clear */
+    }
+  },
+}
+
+let unauthorizedHandler = null
+export function setUnauthorizedHandler(handler) {
+  unauthorizedHandler = handler
+}
+
 export class ApiError extends Error {
   constructor(message, status = 0, fieldErrors = null) {
     super(message)
@@ -8,7 +44,9 @@ export class ApiError extends Error {
 }
 
 export async function api(path, options = {}) {
-  const { headers, ...rest } = options
+  const { headers, auth = false, ...rest } = options
+  const token = auth ? tokenStore.get() : null
+
   let response
   try {
     response = await fetch(path, {
@@ -16,6 +54,7 @@ export async function api(path, options = {}) {
       headers: {
         Accept: 'application/json',
         ...(rest.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...headers,
       },
     })
@@ -31,6 +70,7 @@ export async function api(path, options = {}) {
   }
 
   if (!response.ok) {
+    if (auth && response.status === 401 && unauthorizedHandler) unauthorizedHandler()
     const message =
       data && typeof data.detail === 'string'
         ? data.detail

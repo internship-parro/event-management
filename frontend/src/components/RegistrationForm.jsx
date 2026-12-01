@@ -1,5 +1,5 @@
 import { useState } from 'react'
-
+import Field from './Field'
 import { api } from '../api/client'
 
 const EMPTY = { full_name: '', email: '', phone: '' }
@@ -28,30 +28,7 @@ function validate(values) {
   return errors
 }
 
-function Field({ id, label, error, hint, ...inputProps }) {
-  const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined
-  return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
-      <input
-        id={id}
-        aria-invalid={error ? 'true' : 'false'}
-        aria-describedby={describedBy}
-        {...inputProps}
-      />
-      {hint && !error && (
-        <p className="hint" id={`${id}-hint`}>
-          {hint}
-        </p>
-      )}
-      {error && (
-        <p className="field-error" id={`${id}-error`}>
-          {error}
-        </p>
-      )}
-    </div>
-  )
-}
+
 
 export default function RegistrationForm({ eventId, onSuccess, onRefresh }) {
   const [values, setValues] = useState(EMPTY)
