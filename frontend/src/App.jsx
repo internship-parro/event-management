@@ -1,14 +1,40 @@
-import { useEffect, useState } from 'react'
+import { Link, NavLink, Route, Routes } from 'react-router-dom'
+
+import EventDetailPage from './pages/EventDetailPage'
+import EventsPage from './pages/EventsPage'
+import NotFoundPage from './pages/NotFoundPage'
 
 export default function App() {
-  const [status, setStatus] = useState('Checking the backend...')
+  return (
+    <div className="app">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
 
-  useEffect(() => {
-    fetch('/api/health')
-      .then((r) => r.json())
-      .then((d) => setStatus('Backend says: ' + d.status))
-      .catch(() => setStatus('Cannot reach the backend'))
-  }, [])
+      <header className="site-header">
+        <div className="container header-inner">
+          <Link to="/" className="brand">
+            Campus Events
+          </Link>
+          <nav aria-label="Main">
+            <NavLink to="/" end>
+              Events
+            </NavLink>
+          </nav>
+        </div>
+      </header>
 
-  return <h1>Event Management: {status}</h1>
+      <main id="main" className="container">
+        <Routes>
+          <Route path="/" element={<EventsPage />} />
+          <Route path="/events/:id" element={<EventDetailPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container">Campus Events</div>
+      </footer>
+    </div>
+  )
 }
