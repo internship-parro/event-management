@@ -108,10 +108,10 @@ export default function EventsPage() {
 
   return (
     <>
-      <div className="page-head">
-        <h1>Events</h1>
-        <p>Browse events and register in a minute.</p>
-      </div>
+     <section className="hero-banner">
+        <h1>Discover campus events</h1>
+        <p>Browse what is coming up and register in under a minute.</p>
+      </section>
       {content}
     </>
   )
