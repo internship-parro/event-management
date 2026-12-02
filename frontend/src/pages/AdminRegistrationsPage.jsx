@@ -6,6 +6,14 @@ import { EmptyState, ErrorBox, Loading } from '../components/Feedback'
 import { formatDateTime } from '../utils/format'
 import NotFoundPage from './NotFoundPage'
 
+function escapeCsv(value) {
+  const str = String(value ?? '')
+  if (/[",\n]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`
+  }
+  return str
+}
+
 function Registrations({ id }) {
   const [search, setSearch] = useState('')
   const [query, setQuery] = useState('') // the search text after a short pause in typing
@@ -13,6 +21,7 @@ function Registrations({ id }) {
   const [loadedQuery, setLoadedQuery] = useState('')
   const [error, setError] = useState(null)
   const [attempt, setAttempt] = useState(0)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     document.title = 'Registrations | Campus Events'
@@ -48,6 +57,45 @@ function Registrations({ id }) {
     setAttempt((n) => n + 1)
   }
 
+  async function handleCopyEmails() {
+    if (!data?.items?.length) return
+    const emails = data.items.map((r) => r.email).join(', ')
+    try {
+      await navigator.clipboard.writeText(emails)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Fallback if clipboard permission is blocked
+      window.prompt('Copy attendee emails:', emails)
+    }
+  }
+
+  function handleExportCsv() {
+    if (!data?.items?.length) return
+    const headers = ['Name', 'Email', 'Phone', 'Registered on']
+    const rows = data.items.map((r) => [
+      escapeCsv(r.full_name),
+      escapeCsv(r.email),
+      escapeCsv(r.phone),
+      escapeCsv(formatDateTime(r.created_at)),
+    ])
+    const csv = [headers.join(','), ...rows.map((row) => row.join(','))].join('\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+
+    const link = document.createElement('a')
+    const safeTitle = (data.event_title || 'event')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+    link.href = url
+    link.download = `${safeTitle}-registrations.csv`
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
+
   if (!data) {
     if (error) {
       if (error.status === 404) {
@@ -59,6 +107,7 @@ function Registrations({ id }) {
   }
 
   const searching = loadedQuery !== query
+  const hasItems = data.items.length > 0
 
   let body
   if (data.total_registered === 0) {
@@ -68,7 +117,7 @@ function Registrations({ id }) {
         text="Nobody has registered for this event so far."
       />
     )
-  } else if (data.items.length === 0) {
+  } else if (!hasItems) {
     body = (
       <EmptyState title="No matches" text="No registration matches your search.">
         <button
@@ -177,18 +226,39 @@ function Registrations({ id }) {
         </div>
       )}
 
-      <div className="mb-4 max-w-md">
-        <label className="sr-only" htmlFor="search">
-          Search registrations by name or email
-        </label>
-        <input
-          id="search"
-          type="search"
-          placeholder="Search by name or email"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none"
-        />
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="w-full sm:max-w-md">
+          <label className="sr-only" htmlFor="search">
+            Search registrations by name or email
+          </label>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search by name or email"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none"
+          />
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            disabled={!hasItems}
+            onClick={handleCopyEmails}
+            className="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {copied ? 'Copied!' : 'Copy emails'}
+          </button>
+          <button
+            type="button"
+            disabled={!hasItems}
+            onClick={handleExportCsv}
+            className="inline-flex h-11 cursor-pointer items-center justify-center rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Export CSV
+          </button>
+        </div>
       </div>
 
       <div aria-busy={searching} className={searching ? 'opacity-60' : 'opacity-100'}>
