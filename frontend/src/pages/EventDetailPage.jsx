@@ -128,13 +128,13 @@ function EventDetail({ id }) {
       </Link>
 
       <div className="mb-6 overflow-hidden rounded-xl border border-slate-200">
-        <Banner event={event} className="aspect-[21/9] max-h-80 w-full object-cover" />
+        <Banner event={event} className="aspect-21/9 max-h-80 w-full object-cover" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-start">
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-5 flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-bold break-words text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold wrap-break-word text-slate-900 sm:text-3xl">
               {event.title}
             </h1>
             <StatusBadge event={event} />
@@ -174,7 +174,7 @@ function EventDetail({ id }) {
           </dl>
 
           <h2 className="mb-2 text-lg font-semibold text-slate-900">About this event</h2>
-          <p className="whitespace-pre-line break-words text-slate-700">{event.description}</p>
+          <p className="whitespace-pre-line wrap-break-word text-slate-700">{event.description}</p>
         </section>
 
         <aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-20">

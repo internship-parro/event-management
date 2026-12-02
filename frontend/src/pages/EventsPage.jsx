@@ -119,7 +119,7 @@ export default function EventsPage() {
 
   return (
     <>
-      <section className="relative mb-8 overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 px-6 py-10 text-white shadow-md sm:px-8 sm:py-12">
+      <section className="relative mb-8 overflow-hidden rounded-2xl bg-linear-to-br from-indigo-600 to-violet-600 px-6 py-10 text-white shadow-md sm:px-8 sm:py-12">
         <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">Discover campus events</h1>
         <p className="mt-2 max-w-xl text-base text-white/90 sm:text-lg">
           Browse what is coming up and register in under a minute.

@@ -54,7 +54,7 @@ export default function App() {
             to="/"
             className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900 no-underline"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-indigo-600 to-violet-600 text-white">
               <CalendarIcon />
             </span>
             Campus Events

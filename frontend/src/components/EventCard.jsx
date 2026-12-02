@@ -35,12 +35,12 @@ export default function EventCard({ event }) {
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         <StatusBadge event={event} />
-        <h2 className="mt-1 line-clamp-2 text-lg font-semibold break-words text-slate-900">
+        <h2 className="mt-1 line-clamp-2 text-lg font-semibold wrap-break-word text-slate-900">
           {event.title}
         </h2>
         <p className="text-sm text-slate-500">{formatDateTime(event.start_at)}</p>
         <p className="text-sm text-slate-500">{event.venue}</p>
-        <p className="line-clamp-2 text-sm break-words text-slate-500">{event.description}</p>
+        <p className="line-clamp-2 text-sm wrap-break-word text-slate-500">{event.description}</p>
         <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-sm text-slate-500">
           <span>{isPast ? `${event.registered_count} registered` : spotsText(event)}</span>
           <span className="font-semibold text-indigo-600">View details</span>

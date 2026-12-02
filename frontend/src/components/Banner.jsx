@@ -18,7 +18,7 @@ export default function Banner({ event, className = '' }) {
   }
   return (
     <div
-      className={`${className} flex items-center justify-center bg-gradient-to-br from-indigo-600 to-violet-600 text-3xl font-bold text-white`}
+      className={`${className} flex items-center justify-center bg-linear-to-br from-indigo-600 to-violet-600 text-3xl font-bold text-white`}
       aria-hidden="true"
     >
       {event.title.charAt(0).toUpperCase()}
