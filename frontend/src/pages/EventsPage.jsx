@@ -74,29 +74,40 @@ export default function EventsPage() {
   } else {
     content = (
       <>
-        <div className="tabs" role="group" aria-label="Filter events">
-          {TABS.map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              className="tab"
-              aria-pressed={filter === tab.key}
-              onClick={() => setFilter(tab.key)}
-            >
-              {tab.label}
-              <span className="count">{counts[tab.key]}</span>
-            </button>
-          ))}
+        <div className="mb-6 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter events">
+          {TABS.map((tab) => {
+            const isActive = filter === tab.key
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setFilter(tab.key)}
+                className={`shrink-0 cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition ${
+                  isActive
+                    ? 'bg-indigo-600 text-white'
+                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
+                }`}
+              >
+                {tab.label}
+                <span className="ml-2 font-semibold opacity-85">{counts[tab.key]}</span>
+              </button>
+            )
+          })}
         </div>
 
         {visible.length === 0 ? (
           <EmptyState title="No events in this category" text="Try another filter.">
-            <button type="button" className="btn" onClick={() => setFilter('all')}>
+            <button
+              type="button"
+              className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-100"
+              onClick={() => setFilter('all')}
+            >
               Show all events
             </button>
           </EmptyState>
         ) : (
-          <div className="grid">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}
@@ -108,9 +119,11 @@ export default function EventsPage() {
 
   return (
     <>
-     <section className="hero-banner">
-        <h1>Discover campus events</h1>
-        <p>Browse what is coming up and register in under a minute.</p>
+      <section className="relative mb-8 overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 px-6 py-10 text-white shadow-md sm:px-8 sm:py-12">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">Discover campus events</h1>
+        <p className="mt-2 max-w-xl text-base text-white/90 sm:text-lg">
+          Browse what is coming up and register in under a minute.
+        </p>
       </section>
       {content}
     </>

@@ -71,69 +71,113 @@ function Registrations({ id }) {
   } else if (data.items.length === 0) {
     body = (
       <EmptyState title="No matches" text="No registration matches your search.">
-        <button type="button" className="btn" onClick={() => setSearch('')}>
+        <button
+          type="button"
+          className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-100"
+          onClick={() => setSearch('')}
+        >
           Clear search
         </button>
       </EmptyState>
     )
   } else {
     body = (
-      <div className="table-wrap">
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Phone</th>
-              <th>Registered on</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.items.map((r) => (
-              <tr key={r.id}>
-                <td data-label="Name">{r.full_name}</td>
-                <td data-label="Email">{r.email}</td>
-                <td data-label="Phone">{r.phone}</td>
-                <td data-label="Registered on">{formatDateTime(r.created_at)}</td>
+      <>
+        {/* Desktop table */}
+        <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:block">
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                <th className="px-4 py-3">Name</th>
+                <th className="px-4 py-3">Email</th>
+                <th className="px-4 py-3">Phone</th>
+                <th className="px-4 py-3">Registered on</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody className="divide-y divide-slate-200 text-sm text-slate-700">
+              {data.items.map((r) => (
+                <tr key={r.id} className="hover:bg-slate-50">
+                  <td className="px-4 py-3 font-medium text-slate-900">{r.full_name}</td>
+                  <td className="px-4 py-3">{r.email}</td>
+                  <td className="px-4 py-3">{r.phone}</td>
+                  <td className="px-4 py-3">{formatDateTime(r.created_at)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Mobile stacked cards */}
+        <div className="space-y-3 md:hidden">
+          {data.items.map((r) => (
+            <div
+              key={r.id}
+              className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
+            >
+              <div className="font-semibold text-slate-900">{r.full_name}</div>
+              <dl className="mt-2 space-y-1 text-sm">
+                <div className="flex justify-between gap-2">
+                  <dt className="font-medium text-slate-500">Email</dt>
+                  <dd className="break-all text-right text-slate-900">{r.email}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="font-medium text-slate-500">Phone</dt>
+                  <dd className="text-right text-slate-900">{r.phone}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="font-medium text-slate-500">Registered on</dt>
+                  <dd className="text-right text-slate-900">{formatDateTime(r.created_at)}</dd>
+                </div>
+              </dl>
+            </div>
+          ))}
+        </div>
+      </>
     )
   }
 
   return (
     <>
-      <Link to="/admin/events" className="back-link">
+      <Link
+        to="/admin/events"
+        className="mb-4 inline-block text-sm font-semibold text-indigo-600 no-underline hover:underline"
+      >
         &larr; All events
       </Link>
-      <div className="page-head">
-        <h1>Registrations</h1>
-        <p>{data.event_title}</p>
+      <div className="mb-4">
+        <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">Registrations</h1>
+        <p className="mt-1 text-sm text-slate-500">{data.event_title}</p>
       </div>
 
-      <div className="summary" style={{ marginTop: 14 }}>
+      <div className="mb-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
         <span>
-          Total registered: <strong>{data.total_registered}</strong>
+          Total registered: <strong className="text-slate-900">{data.total_registered}</strong>
         </span>
         {loadedQuery && (
           <span>
-            Matching &quot;{loadedQuery}&quot;: <strong>{data.matched}</strong>
+            Matching &quot;{loadedQuery}&quot;:{' '}
+            <strong className="text-slate-900">{data.matched}</strong>
           </span>
         )}
       </div>
 
       {error && (
-        <div className="alert alert-error" role="alert">
+        <div
+          className="mb-4 rounded-lg border border-red-200 border-l-4 border-l-red-600 bg-red-50 p-3 text-sm text-red-700"
+          role="alert"
+        >
           {error.message}{' '}
-          <button type="button" className="link-button" onClick={retry}>
+          <button
+            type="button"
+            className="cursor-pointer font-semibold underline"
+            onClick={retry}
+          >
             Try again
           </button>
         </div>
       )}
 
-      <div className="search">
+      <div className="mb-4 max-w-md">
         <label className="sr-only" htmlFor="search">
           Search registrations by name or email
         </label>
@@ -143,10 +187,11 @@ function Registrations({ id }) {
           placeholder="Search by name or email"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/25 focus:outline-none"
         />
       </div>
 
-      <div aria-busy={searching} style={{ opacity: searching ? 0.6 : 1 }}>
+      <div aria-busy={searching} className={searching ? 'opacity-60' : 'opacity-100'}>
         {body}
       </div>
     </>

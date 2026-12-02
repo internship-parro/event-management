@@ -160,16 +160,29 @@ function EventForm({ id }) {
   }
 
   return (
-    <div className="form-card">
-      <Link to="/admin/events" className="back-link">
+    <div className="max-w-2xl">
+      <Link
+        to="/admin/events"
+        className="mb-4 inline-block text-sm font-semibold text-indigo-600 no-underline hover:underline"
+      >
         &larr; All events
       </Link>
 
-      <form className="panel" onSubmit={handleSubmit} noValidate aria-busy={submitting}>
-        <h1>{isEdit ? 'Edit event' : 'Create event'}</h1>
+      <form
+        className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+        onSubmit={handleSubmit}
+        noValidate
+        aria-busy={submitting}
+      >
+        <h1 className="mb-5 text-2xl font-bold text-slate-900">
+          {isEdit ? 'Edit event' : 'Create event'}
+        </h1>
 
         {formError && (
-          <div className="alert alert-error" role="alert">
+          <div
+            className="mb-4 rounded-lg border border-red-200 border-l-4 border-l-red-600 bg-red-50 p-3 text-sm text-red-700"
+            role="alert"
+          >
             {formError}
           </div>
         )}
@@ -244,11 +257,18 @@ function EventForm({ id }) {
           hint="A link starting with https://"
         />
 
-        <div className="button-row">
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
+        <div className="mt-2 flex flex-wrap gap-3">
+          <button
+            type="submit"
+            disabled={submitting}
+            className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-65"
+          >
             {submitting ? (
               <>
-                <span className="btn-spinner" aria-hidden="true" />
+                <span
+                  className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                  aria-hidden="true"
+                />
                 Saving...
               </>
             ) : isEdit ? (
@@ -257,7 +277,10 @@ function EventForm({ id }) {
               'Create event'
             )}
           </button>
-          <Link to="/admin/events" className="btn">
+          <Link
+            to="/admin/events"
+            className="inline-flex h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-800 no-underline transition hover:bg-slate-100"
+          >
             Cancel
           </Link>
         </div>

@@ -28,8 +28,6 @@ function validate(values) {
   return errors
 }
 
-
-
 export default function RegistrationForm({ eventId, onSuccess, onRefresh }) {
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
@@ -80,11 +78,14 @@ export default function RegistrationForm({ eventId, onSuccess, onRefresh }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate aria-busy={submitting}>
-      <h2>Register for this event</h2>
-      <p className="hint form-intro">All fields are required.</p>
+      <h2 className="text-lg font-semibold text-slate-900">Register for this event</h2>
+      <p className="mt-1 mb-4 text-sm text-slate-500">All fields are required.</p>
 
       {formError && (
-        <div className="alert alert-error" role="alert">
+        <div
+          className="mb-4 rounded-lg border border-red-200 border-l-4 border-l-red-600 bg-red-50 p-3 text-sm text-red-700"
+          role="alert"
+        >
           {formError}
         </div>
       )}
@@ -122,10 +123,17 @@ export default function RegistrationForm({ eventId, onSuccess, onRefresh }) {
         hint="10 to 15 digits, for example 9876543210"
       />
 
-      <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
+      <button
+        type="submit"
+        disabled={submitting}
+        className="mt-2 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-65"
+      >
         {submitting ? (
           <>
-            <span className="btn-spinner" aria-hidden="true" />
+            <span
+              className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+              aria-hidden="true"
+            />
             Registering...
           </>
         ) : (

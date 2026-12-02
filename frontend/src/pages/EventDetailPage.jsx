@@ -23,9 +23,9 @@ function ClosedNotice({ event }) {
     text = `The registration deadline (${formatDateTime(event.registration_deadline)}) has passed.`
   }
   return (
-    <div className="notice">
-      <h2>{title}</h2>
-      <p>{text}</p>
+    <div className="rounded-lg bg-slate-100 p-4">
+      <h2 className="text-base font-semibold text-slate-900">{title}</h2>
+      <p className="mt-1 text-sm text-slate-700">{text}</p>
     </div>
   )
 }
@@ -88,10 +88,17 @@ function EventDetail({ id }) {
   let panel
   if (successMessage) {
     panel = (
-      <div className="alert alert-success" role="status">
-        <strong>Registration successful</strong>
-        <p>{successMessage}</p>
-        <button type="button" className="btn" onClick={() => setSuccessMessage('')}>
+      <div
+        className="rounded-lg border border-emerald-200 border-l-4 border-l-emerald-600 bg-emerald-50 p-4 text-sm text-emerald-900"
+        role="status"
+      >
+        <strong className="font-semibold">Registration successful</strong>
+        <p className="mt-1 mb-3">{successMessage}</p>
+        <button
+          type="button"
+          className="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-100"
+          onClick={() => setSuccessMessage('')}
+        >
           Register another person
         </button>
       </div>
@@ -113,51 +120,66 @@ function EventDetail({ id }) {
 
   return (
     <article>
-      <Link to="/" className="back-link">
+      <Link
+        to="/"
+        className="mb-4 inline-block text-sm font-semibold text-indigo-600 no-underline hover:underline"
+      >
         &larr; All events
       </Link>
 
-      <div className="hero">
-        <Banner event={event} className="hero-media" />
+      <div className="mb-6 overflow-hidden rounded-xl border border-slate-200">
+        <Banner event={event} className="aspect-[21/9] max-h-80 w-full object-cover" />
       </div>
 
-      <div className="detail-grid">
-        <section className="panel">
-          <div className="title-row">
-            <h1>{event.title}</h1>
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="mb-5 flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl font-bold break-words text-slate-900 sm:text-3xl">
+              {event.title}
+            </h1>
             <StatusBadge event={event} />
           </div>
 
-          <dl className="facts">
+          <dl className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <dt>Date and time</dt>
-              <dd>{formatDateTime(event.start_at)}</dd>
+              <dt className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                Date and time
+              </dt>
+              <dd className="mt-1 font-semibold text-slate-900">{formatDateTime(event.start_at)}</dd>
             </div>
             <div>
-              <dt>Venue</dt>
-              <dd>{event.venue}</dd>
+              <dt className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                Venue
+              </dt>
+              <dd className="mt-1 font-semibold text-slate-900">{event.venue}</dd>
             </div>
             <div>
-              <dt>Registration deadline</dt>
-              <dd>
+              <dt className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                Registration deadline
+              </dt>
+              <dd className="mt-1 font-semibold text-slate-900">
                 {event.registration_deadline
                   ? formatDateTime(event.registration_deadline)
                   : 'No deadline'}
               </dd>
             </div>
             <div>
-              <dt>Availability</dt>
-              <dd>
+              <dt className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                Availability
+              </dt>
+              <dd className="mt-1 font-semibold text-slate-900">
                 {spotsText(event)} ({event.registered_count} registered)
               </dd>
             </div>
           </dl>
 
-          <h2>About this event</h2>
-          <p className="description">{event.description}</p>
+          <h2 className="mb-2 text-lg font-semibold text-slate-900">About this event</h2>
+          <p className="whitespace-pre-line break-words text-slate-700">{event.description}</p>
         </section>
 
-        <aside className="panel register-panel">{panel}</aside>
+        <aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:sticky lg:top-20">
+          {panel}
+        </aside>
       </div>
     </article>
   )
