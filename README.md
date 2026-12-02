@@ -228,9 +228,15 @@ Interactive Swagger documentation is available at `[http://127.0.0.1:8000/docs](
 
 ---
 
-## 10. AI Assistance
+## 10. Known Limitations
 
-AI tools were used during development to assist with boilerplate code generation, structuring the FastAPI/React architecture, debugging, and drafting documentation. All generated code was reviewed, tested, and verified to ensure full understanding of the implementation, validation rules, and security practices.
+- **Local Deployment Only:** The application is configured for local development and has not been deployed to a live hosting environment.
+- **Image Handling:** Event banners use external image URLs rather than direct file uploads or image compression.
+- **Session Persistence:** Admin JWT tokens are stored in `sessionStorage`, meaning the admin is logged out when the browser tab is closed or when the token expires.
+- **Single Admin Account:** Authentication supports a single admin account configured via environment variables rather than multi-user role management.
+- **Automated Tests:** Validation and edge cases were verified manually via Swagger UI and the browser rather than through an automated test suite.
+
+
 
 
 
